@@ -1,16 +1,12 @@
 # Fix Wi-Fi Direct not working on a Changan Allwinner T7 head unit (Android 9)
 
-Changan's Allwinner T7 head units seem to come with Wi-Fi Direct disabled, for reasons only Changan knows. The hardware and Android both support it, but one line in a config file turns it off:
+On some Changan head units, apps such as [Open Headunit](https://github.com/andreknieriem/open-headunit) cannot create a Wi-Fi Direct group. On my car the hardware was fine. One line in a config file had Wi-Fi Direct switched off:
 
 ```
 p2p_disabled=1
 ```
 
-Because of that, apps such as [Open Headunit](https://github.com/andreknieriem/open-headunit) cannot create a Wi-Fi Direct group. Every attempt fails, usually with a `BUSY` error in the app's log.
-
 This guide shows how to check for that line, change it to `0`, and undo the change.
-
-> **Does your head unit reboot when Wi-Fi Direct starts?** That is a different problem, and this fix is not for it. See [If your head unit reboots](#if-your-head-unit-reboots).
 
 ## Tested on
 
@@ -21,7 +17,7 @@ This guide shows how to check for that line, change it to `0`, and undo the chan
 | Android | 9 (SDK 28) |
 | Wi-Fi driver | Qualcomm, `nf3201_qcom` |
 
-**I have confirmed the fix on this car only.** Other units can have different firmware or a different Wi-Fi chip, so do the check in step 2 first. If your result differs, change nothing.
+**This has been tested on one car only.** Other T7 units can have different firmware, a different Wi-Fi chip or a different problem. Do the check in step 2 first, and change nothing if your result differs.
 
 ## Before you start
 
@@ -138,12 +134,6 @@ In Open Headunit, go to **Settings > Wireless Connection > Wireless Mode**. **Na
 
 Wi-Fi Direct can also be slow on these units. If it is, try the hotspot option.
 
-## If your head unit reboots
-
-Some CS55 Plus / UNI-S owners report that the head unit reboots when an app uses Wi-Fi Direct ([#374](https://github.com/andreknieriem/open-headunit/issues/374), [#453](https://github.com/andreknieriem/open-headunit/issues/453), [#1421](https://github.com/andreknieriem/open-headunit/issues/1421)). In the log posted in #453, the group was created successfully before the reboot, so Wi-Fi Direct was not disabled on that unit.
-
-If this happens to you, including after this fix, stop using Wi-Fi Direct. In Open Headunit, set **Network transport** to **Hotspot**. That solved it for the owner in #1421. If you applied this fix, you can also undo it with the steps below.
-
 ## Undo the change
 
 In a root `adb shell`:
@@ -171,14 +161,13 @@ With `p2p_disabled=1`, Android's Wi-Fi service (`wpa_supplicant`) never starts i
 Failed to get ISupplicantIface 1
 ```
 
-The vendor's own template, `/vendor/etc/wifi/wpa_supplicant.conf`, has `p2p_disabled=0`. I do not know why the file actually in use has `1`.
+The vendor's own template, `/vendor/etc/wifi/wpa_supplicant.conf`, has `p2p_disabled=0`. I do not know what changed it to `1` on my car.
 
 ## Report your result
 
 If you try this, please open an issue with:
 
 - car model and year
-- whether you had changed anything on the head unit before
 - output of `getprop ro.build.id`
 - what step 2 showed
 - whether step 6 reached `GroupCreatedState`

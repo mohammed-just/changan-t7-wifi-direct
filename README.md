@@ -12,12 +12,29 @@ This guide shows how to check for that line, change it to `0`, and undo the chan
 
 | | |
 |---|---|
+| Car | Changan CS75 Plus, 2.0T with the 8-speed automatic |
 | Head unit | Changan, Allwinner T7 |
 | Firmware (`ro.build.id`) | `T7.C2.11` |
 | Android | 9 (SDK 28) |
 | Wi-Fi driver | Qualcomm, `nf3201_qcom` |
 
 **This has been tested on one car only.** Other T7 units can have different firmware, a different Wi-Fi chip or a different problem. Do the check in step 2 first, and change nothing if your result differs.
+
+## Other cars with the same chip (not tested)
+
+These Changan models are also listed with an Allwinner T7. **I have not tested this fix on any of them.**
+
+| Car | Listed head unit |
+|---|---|
+| Eado Plus | [Quad-core T7, 2 GB RAM, Android 9](https://hackchan.ru/changan/eadoplus/) |
+| CS35 Plus (new) | [Quad-core T7, 2 GB RAM](https://hackchan.ru/changan/cs35plusnew/) |
+| First-generation CS75 Plus with other firmware | [Six-core T7, 3 GB RAM, Android 9](https://hackchan.ru/changan/cs75plus/) |
+
+The specifications come from hackchan.ru, not from my own checks, and they can change with the year and trim. The same chip does not mean the same firmware or the same problem, so do the check in step 2 before you change anything.
+
+## Questions
+
+If you have any questions about this platform, ask me by [opening an issue](https://github.com/mohammed-just/changan-t7-wifi-direct/issues).
 
 ## Before you start
 
